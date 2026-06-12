@@ -3,19 +3,19 @@ package figurasgeometricas;
 
 
 public abstract class FigGeo {
-    protected double perimetro;
-    protected double area;
+
+
     
     
     public double getPerimetro(){
-        return perimetro;
+        return this.calcularPerimetro();
     }
     public double getArea(){
-        return area;
+        return this.calcularArea();
     }
     
-    public abstract double calcularPerimetro();
-    public abstract double calcularArea();
+    protected abstract double calcularPerimetro();
+    protected abstract double calcularArea();
     
-    
+        
 }
