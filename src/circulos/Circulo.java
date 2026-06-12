@@ -10,7 +10,7 @@ public class Circulo extends FigGeo{
         return radio;
     }
     public double getDiametro(){
-        return radio * 2;
+        return calcularDiametro();
     }
     public static double getPI(){
         return PI;
@@ -23,19 +23,20 @@ public class Circulo extends FigGeo{
         this.radio = radio;
         
     }
-    
-    
-    @Override
-    public double calcularPerimetro(){
-        this.perimetro = 2 * PI * radio;
-        return perimetro; 
+    private double calcularDiametro(){
+        return 2 * radio;
     }
     
     
+    @Override
+    protected double calcularPerimetro(){
+        return  2 * PI * radio;              // se hace protected por el metodo heredado padre
+    }
+                                           // se aplica sobrescritura por la herencia (Polimorfismo)
+    
     @Override 
-    public double calcularArea(){
-        this.area = Math.pow(radio, 2) * PI;
-        return area;
+    protected double calcularArea(){
+        return Math.pow(radio, 2) * PI;  // Se eleva un numero con el Math.pow
     }
       
     
